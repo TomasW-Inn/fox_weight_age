@@ -88,14 +88,14 @@ m_ad <- glm(Weight ~ Age + Region + Sex_f,
   family = Gamma(link = "log")
 )
 
-# ## Sub-adults: additive Gamma
-# m_juv <- glm(Weight ~ Region + Sex_f,
-#   data   = subadults,
-#   family = Gamma(link = "log")
-# )
+## Sub-adults: additive Gamma (reported model, Table 2)
+m_juv <- glm(Weight ~ Region + Sex_f,
+  data   = subadults,
+  family = Gamma(link = "log")
+)
 
 
-## Gamma with log link - the natural choice for weight data
+## Sub-adults with Sex x Region interaction (for the AIC comparison only)
 m_juv_int_gamma <- glm(Weight ~ Region * Sex_f,
   data   = subadults,
   family = Gamma(link = "log")
@@ -127,10 +127,10 @@ print(round(exp(coef(m_juv)), 3))
 cat("\n=== DHARMA DIAGNOSTICS ===\n")
 
 sim_ad <- simulateResiduals(m_ad, n = 500, plot = FALSE)
-sim_juv <- simulateResiduals(m_juv_int_gamma, n = 500, plot = FALSE)
+sim_juv <- simulateResiduals(m_juv, n = 500, plot = FALSE)
 
 test_ad <- testResiduals(sim_ad, plot = FALSE)
-test_juv <- testResiduals(m_juv_int_gamma, plot = FALSE)
+test_juv <- testResiduals(sim_juv, plot = FALSE)
 
 cat("\nAdults:\n")
 cat(sprintf("  KS test p-value:         %.3f\n", test_ad$uniformity$p.value))
@@ -142,11 +142,11 @@ cat(sprintf("  KS test p-value:         %.3f\n", test_juv$uniformity$p.value))
 cat(sprintf("  Dispersion test p-value: %.3f\n", test_juv$dispersion$p.value))
 cat(sprintf("  Outlier test p-value:    %.3f\n", test_juv$outliers$p.value))
 
-pdf("dharma_adults_gamma.pdf", width = 10, height = 5)
+pdf(here(out, "dharma_adults_gamma.pdf"), width = 10, height = 5)
 plot(sim_ad, main = "Adults - Gamma(log)")
 dev.off()
 
-pdf("dharma_subadults_gamma.pdf", width = 10, height = 5)
+pdf(here(out, "dharma_subadults_gamma.pdf"), width = 10, height = 5)
 plot(sim_juv, main = "Sub-adults - Gamma(log)")
 dev.off()
 cat("\nDHARMa plots saved.\n")
@@ -195,45 +195,48 @@ for (r in regions) {
 ## 6.  PREDICTED MEANS PLOT
 ## -------------------------------------------------------
 
-pdf("weight_predicted_gamma.pdf", width = 10, height = 5)
-par(mfrow = c(1, 2), mar = c(4, 4, 3, 1))
-cols <- c("steelblue", "tomato")
+## Manuscript Figure 1: predicted weight (95% CI) by region and sex
+pdf(here(out, "weight_predicted_gamma.pdf"), width = 10, height = 5)
+par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+cols <- c("black", "grey50")
+pchs <- c(16, 1)
 x <- 1:4
 off <- 0.15
 
 panels <- list(
   list(
     data = pred_ad,
-    title = sprintf("Adults (at mean age %.1f yr)", age_adult)
+    title = sprintf("A) Adults (mean age %.1f years)", age_adult)
   ),
   list(
     data = pred_juv,
-    title = "Sub-adults"
+    title = "B) Sub-adults"
   )
 )
 
 for (panel in panels) {
   dat_p <- panel$data
   plot(NA,
-    xlim = c(0.5, 4.5), ylim = c(4.5, 8.5),
-    xaxt = "n", xlab = "Region", ylab = "Predicted weight (kg)",
-    main = panel$title
+    bty = "n", xaxt = "n",
+    xlim = c(0.5, 4.5), ylim = c(4.5, 9),
+    xlab = "Region", ylab = "Predicted weight (kg)"
   )
   axis(1, at = x, labels = regions)
-  abline(h = seq(5, 8, 0.5), col = "grey90")
+  text(2.5, 8.9, panel$title)
   for (si in 1:2) {
     sub <- dat_p[dat_p$Sex_f == sexes[si], ]
     xpos <- x + (si - 1.5) * off
-    points(xpos, sub$fit, col = cols[si], pch = 16, cex = 1.3)
-    segments(xpos, sub$lo, xpos, sub$hi, col = cols[si], lwd = 1.5)
     lines(xpos, sub$fit, col = cols[si], lty = si, lwd = 1.2)
+    segments(xpos, sub$lo, xpos, sub$hi, col = cols[si], lwd = 1.5)
+    points(xpos, sub$fit, col = cols[si], pch = pchs[si], cex = 1.3)
   }
   legend("topleft",
-    legend = sexes, col = cols,
-    pch = 16, lty = 1:2, lwd = 1.5, bty = "n", cex = 0.9
+    inset = c(0, 0.08),
+    legend = c("Males", "Females"), col = cols,
+    pch = pchs, lty = 1:2, lwd = 1.5, bty = "n", cex = 0.9
   )
 }
 dev.off()
-cat("Predicted means plot saved to weight_predicted_gamma.pdf\n")
+cat("Predicted means plot saved to", here(out, "weight_predicted_gamma.pdf"), "\n")
 
 cat("\nDone.\n")
