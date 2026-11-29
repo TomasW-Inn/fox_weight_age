@@ -12,7 +12,7 @@ pdf(here(out, "survivalv6.pdf"), width = 10, height = 5)
 
 par(mfrow = c(1, 2))
 cols <- c("black", "grey25", "grey50", "grey75")
-sex_names <- c("a) males", "b) females")
+sex_names <- c("A) Males", "B) Females")
 age_x <- 0:7
 age_labels <- c("1", "2", "3", "4", "5", "6", "7", "8+")
 

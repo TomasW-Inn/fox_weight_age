@@ -65,7 +65,7 @@ barplot(distM,
   col = c("black", "darkgray", "lightgray", "white"),
   names.arg = c("1", "2", "3", "4", "5", "6", "7", "8+")
 )
-text(22, 0.95, "a) males")
+text(22, 0.95, "A) Males")
 # legend("topright",fill=c("black","darkgray", "lightgray", "white"),title="AREA", c("North", "North Central", "South Central","South"), bty="n" )
 # legend(12,0.9,fill=c("black","darkgray", "lightgray", "white"),title="Region", c("North", "North Central", "South Central","South"), bty="n" )
 
@@ -80,7 +80,7 @@ barplot(distF,
   col = c("black", "darkgray", "lightgray", "white"),
   names.arg = c("1", "2", "3", "4", "5", "6", "7", "8+")
 )
-text(22, 0.95, "b) females")
+text(22, 0.95, "B) Females")
 # legend(1,0.9,fill=c("black","darkgray", "lightgray", "white"),title="Region", c("North", "North Central", "South Central","South"), bty="n" )
 legend("topright", fill = c("black", "darkgray", "lightgray", "white"), title = "AREA", c("North", "North Central", "South Central", "South"), bty = "n")
 
