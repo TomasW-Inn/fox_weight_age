@@ -23,6 +23,8 @@ library(jagsUI)
 library(here)
 
 data <- "data/raw"
+datp <- "data/processed"
+
 jags <- "analysis/models"
 out <- "analysis/output"
 ## -------------------------------------------------------
@@ -124,6 +126,7 @@ jags_data <- list(
   sex  = sex_v,
   area = area
 )
+jags_data
 
 ## -------------------------------------------------------
 ## 4.  INITIAL VALUES
@@ -198,7 +201,7 @@ rownames(p_mat) <- group_names
 colnames(p_mat) <- c(paste0("age", 0:6), "age7+")
 print(p_mat)
 
-
+out_v6 <- readRDS(here(datp,"out_v6.rds"))
 ## Quick check - raw observed proportions by age collapsed across groups
 round(colSums(y) / sum(colSums(y)), 3)
 ## -------------------------------------------------------
@@ -289,7 +292,7 @@ for (sx in 1:2) {
 dev.off()
 cat("Survival plot saved to survival_v6.pdf\n")
 
-saveRDS(out_v6, "out_v6.rds")
+# saveRDS(out_v6, "out_v6.rds")
 cat("\nModel output saved to out_v6.rds\n")
 cat("Done.\n")
 

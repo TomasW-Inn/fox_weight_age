@@ -23,6 +23,7 @@
 
 library(data.table)
 library(DHARMa)
+library(here)
 
 data <- "data/raw"
 jags <- "analysis/models"
@@ -66,6 +67,13 @@ df[, Weight := Vikt1 / 10] # hectograms -> kg
 
 adults <- df[Age >= 1 & Age <= 12]
 subadults <- df[Age == 0]
+
+summary(df)
+names(df)
+
+df_out <- df[,c(27,29,12,30,31)]
+summary(df_out)
+write.csv(df_out, here(data,"Weight_Data.csv"))
 
 cat(sprintf("Adults:     n = %d\n", nrow(adults)))
 cat(sprintf("Sub-adults: n = %d\n", nrow(subadults)))

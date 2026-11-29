@@ -1,4 +1,4 @@
-## modelAgeSexArea_v5.jags
+## modelAgeSexArea_v6.jags
 ##
 ## Bayesian age-at-harvest survival model for Red fox
 ## following Skelly et al. (2023).
@@ -8,16 +8,12 @@
 ##   2. Area coded as index 1:4 instead of dummy variables
 ##
 ## Deliberately simple likelihood: standard multinomial, identical
-## to the original model. The Dirichlet-multinomial (v2-v4) was
-## dropped because the gamma-trick PPC simulation was numerically
-## unstable in JAGS whenever theta approached zero during sampling.
-## phi >> 500 in v2-v4 anyway, confirming the multinomial is
-## appropriate for these data.
+## to the original model.
 ##
 ## Data required:
 ##   y[i, 1:S]  - observed counts, group i, stage class s
 ##   N[i]       - total harvest in group i  (rowSums of y)
-##   S          - number of stage classes (8: age 0..6 + "7+")
+##   S          - number of stage classes (8: age 1..7 + "7+")
 ##   G          - number of groups (8: 4 regions x 2 sexes)
 ##   sex[i]     - 0=male, 1=female
 ##   area[i]    - region index 1:4 (N, NC, SC, S)
