@@ -1,0 +1,31 @@
+Data used to analyse age distribution and survival from harvested foxes in Sweden between 1967 ans 1971. Analysis followed Skelly, B.P., Clipp, H.L., Landry, S.M., Rogers, R., Phelps, Q., Anderson, J.T. & Rota, C.T. (u.å.). A flexible Bayesian approach for estimating survival probabilities from age-at-harvest data. Methods in Ecology and Evolution n/a(n/a). doi:10.1111/2041-210X.14077.
+
+N, NC, SC ans S are the different regions (area) in Sweden.
+
+
+$y                                                      
+     age0 age1 age2 age3 age4 age5 age6 age7+
+N_M   816  267  168   94   58   25   18    15
+N_F   605  212  139   70   49   27   21    21
+NC_M  300  106   61   32   27    9   10     8
+NC_F  212   95   55   37   19   15    5    10
+SC_M  535  182  114   40   31   15   10     2
+SC_F  406  187   88   61   33   28    9    12
+S_M   224   72   38   18   10    7    3     2
+S_F   145   62   33   22   11    5    4     7
+
+$N
+[1] 1461 1144  553  448  929  824  374  289
+
+$S
+[1] 8
+
+$G
+[1] 8
+
+$sex
+[1] 0 1 0 1 0 1 0 1
+
+$area
+[1] 1 1 2 2 3 3 4 4
+
