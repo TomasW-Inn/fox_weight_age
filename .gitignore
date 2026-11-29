@@ -55,3 +55,6 @@ SCRIPT5/static/output/figures/
 
 # ---- Zotero auto-export (overwritten by Better BibTeX; manuscript uses paper/FoxWeightAge.bib) ----
 paper/BayesSurvFox.bib
+
+# ---- Local email drafts to coauthors ----
+paper/Email_*.txt
