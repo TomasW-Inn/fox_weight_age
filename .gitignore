@@ -39,3 +39,16 @@ indent.log
 
 # ---- Generated figures (regenerate from R scripts) ----
 SCRIPT5/static/output/figures/
+
+# ---- More LaTeX build artifacts ----
+*.bcf
+*.run.xml
+*.xdv
+
+# ---- Editor files ----
+*.swp
+*.sublime-workspace
+*.sublime-project
+
+# ---- Word documents (co-author feedback, kept local) ----
+*.docx
